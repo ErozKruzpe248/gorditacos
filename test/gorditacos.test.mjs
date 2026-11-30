@@ -113,6 +113,9 @@ test("16 · Menú accesible en HTML base, contacto y contador de prueba", () => 
   assert.match(page, /<address>Pelícano 5604, Valle Verde 2\.º Sector, 64117 Monterrey, Nuevo León<\/address>/);
   assert.match(page, /Lunes a sábado, 8:00 a\. m\. a 3:30 p\. m\. · Domingo, 8:00 a\. m\. a 2:00 p\. m\./);
   assert.match(page, /href="https:\/\/wa\.me\/528132651667">WhatsApp de Gorditacos · \+528132651667/);
+  const contact = page.match(/<section class="shell contact"[\s\S]*?<\/section>/)[0];
+  assert.match(contact, /<strong>Fijo:<\/strong> <a href="tel:\+528180407509">81 8040 7509<\/a>/);
+  assert.match(contact, /<strong>Celular:<\/strong> <a href="tel:\+528132653267">81 3265 3267<\/a>/);
   assert.match(page, /<figcaption><span>Google Maps<\/span><a[^>]+href="https:\/\/maps\.app\.goo\.gl\/E4nKBzDEToMEdTVE9"[^>]*>Cómo llegar<\/a>/);
   const mapSource = page.match(/<iframe class="contact-map" title="Mapa de Gorditacos" src="([^\"]+)"/)[1];
   const map = new URL(mapSource.replaceAll("&amp;", "&"));

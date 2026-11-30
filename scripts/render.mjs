@@ -49,7 +49,7 @@ function image(file, name, main = false) {
 }
 
 export function render(menu, business) {
-  const { nombre, descripcion, oferta, portada, whatsapp, direccion, horario, mapa, mapaEmbed, url, contador } = business;
+  const { nombre, descripcion, oferta, portada, whatsapp, telefonoFijo, telefonoCelular, direccion, horario, mapa, mapaEmbed, url, contador } = business;
   const pageTitle = nombre + " | Menú y pedidos";
   const socialImage = url ? new URL("assets/" + portada.imagen, url).href : asset(portada.imagen);
   const schema = { "@context": "https://schema.org", "@type": "Restaurant", name: nombre, description: descripcion };
@@ -60,6 +60,11 @@ export function render(menu, business) {
   const logoIcon = business.logo || portada.imagen;
   const socialUrl = url ? '<link rel="canonical" href="' + esc(url) + '"><meta property="og:url" content="' + esc(url) + '">' : "";
   const orderLink = whatsapp ? '<a class="button primary" href="https://wa.me/' + whatsapp + '">WhatsApp de ' + esc(nombre) + ' · +' + whatsapp + '</a>' : "";
+  const phones = [["Fijo", telefonoFijo], ["Celular", telefonoCelular]].filter(([, number]) => number).map(([label, number]) => {
+    const international = "+" + number;
+    const display = international.replace(/^\+52(\d{2})(\d{4})(\d{4})$/, "$1 $2 $3");
+    return '<p><strong>' + label + ':</strong> <a href="tel:' + esc(international) + '">' + esc(display) + '</a></p>';
+  }).join("");
   const address = direccion ? '<address>' + esc(direccion) + '</address>' : '<p>Dirección pendiente de confirmación.</p>';
   const hours = horario ? '<p>' + esc(horario) + '</p>' : '<p>Horario pendiente de confirmación.</p>';
   const mapLink = mapa ? '<a class="button outline" href="' + esc(mapa) + '" target="_blank" rel="noopener noreferrer">Cómo llegar</a>' : "";
@@ -148,7 +153,7 @@ ${socialUrl}
     <h2 id="contact-title">Ubicación y contacto</h2>
     ${orderLink ? '<div class="contact-actions">' + orderLink + '</div>' : ""}
     <div class="contact-card${map ? " has-map" : ""}">
-      <div>${address}${hours}${whatsapp ? "" : '<p>WhatsApp de pedidos pendiente de confirmación.</p>'}${map ? "" : mapLink}</div>
+      <div>${address}${hours}${phones}${whatsapp ? "" : '<p>WhatsApp de pedidos pendiente de confirmación.</p>'}${map ? "" : mapLink}</div>
       ${map}
     </div>
   </section>

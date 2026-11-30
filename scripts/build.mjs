@@ -28,7 +28,7 @@ for (const file of [business.logo, business.portada.imagen, ...menu.categorias.m
   if (!/^[a-z0-9][a-z0-9._-]*\.(?:png|jpg|jpeg|webp|avif)$/i.test(file)) throw new Error("Nombre de recurso inválido: " + file);
   if (!(await stat(new URL("../src/assets/" + file, import.meta.url))).isFile()) throw new Error("Falta " + file);
 }
-for (const number of [business.whatsapp, business.agenciaWhatsApp].filter(Boolean)) {
+for (const number of [business.whatsapp, business.agenciaWhatsApp, business.telefonoFijo, business.telefonoCelular].filter(Boolean)) {
   if (typeof number !== "string" || !/^[1-9]\d{7,14}$/.test(number)) throw new Error("Usa un número internacional confirmado sin símbolos.");
 }
 for (const value of [business.url, business.mapa, business.mapaEmbed].filter(Boolean)) {
