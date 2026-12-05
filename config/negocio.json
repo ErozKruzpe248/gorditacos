@@ -6,6 +6,7 @@
   "logo": "gorditacos.png",
   "portada": {
     "imagen": "gorditas.jpg",
+    "imagenWebp": "gorditas.webp",
     "alt": "Gordita rellena de guiso"
   },
   "whatsapp": "528132651667",

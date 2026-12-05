@@ -24,7 +24,7 @@ for (const combo of menu.combos) {
     || typeof special.nombre !== "string" || !special.nombre.trim()
     || menu.bebidas.some(drink => drink.id === special.id))) throw new Error("Bebida especial inválida: " + combo.id);
 }
-for (const file of [business.logo, business.portada.imagen, ...menu.categorias.map(c => c.imagen), "matangazo.png"].filter(Boolean)) {
+for (const file of [business.logo, business.portada.imagen, business.portada.imagenWebp, ...menu.categorias.map(c => c.imagen), "matangazo.png"].filter(Boolean)) {
   if (!/^[a-z0-9][a-z0-9._-]*\.(?:png|jpg|jpeg|webp|avif)$/i.test(file)) throw new Error("Nombre de recurso inválido: " + file);
   if (!(await stat(new URL("../src/assets/" + file, import.meta.url))).isFile()) throw new Error("Falta " + file);
 }
