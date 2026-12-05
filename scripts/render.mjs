@@ -58,6 +58,10 @@ export function render(menu, business) {
   if (whatsapp) schema.telephone = "+" + whatsapp;
   const logo = business.logo ? '<img class="logo" src="' + asset(business.logo) + '" alt="' + esc(nombre) + '" width="300" height="300">' : '<span class="wordmark">' + esc(nombre) + '</span>';
   const logoIcon = business.logo || portada.imagen;
+  const heroImage = image(portada.imagen, portada.alt, true);
+  const heroPhoto = portada.imagenWebp
+    ? '<picture><source type="image/webp" srcset="' + asset(portada.imagenWebp) + '">' + heroImage + '</picture>'
+    : heroImage;
   const socialUrl = url ? '<link rel="canonical" href="' + esc(url) + '"><meta property="og:url" content="' + esc(url) + '">' : "";
   const orderLink = whatsapp ? '<a class="button primary" href="https://wa.me/' + whatsapp + '">WhatsApp de ' + esc(nombre) + ' · +' + whatsapp + '</a>' : "";
   const phones = [["Fijo", telefonoFijo], ["Celular", telefonoCelular]].filter(([, number]) => number).map(([label, number]) => {
@@ -72,7 +76,7 @@ export function render(menu, business) {
   const map = mapSource ? '<figure class="contact-map-panel">' +
     '<figcaption><span>Google Maps</span>' + mapLink + '</figcaption>' +
     '<iframe class="contact-map" title="Mapa de ' + esc(nombre) + '" src="' + esc(mapSource) +
-    '" width="600" height="320" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>' : "";
+    '" width="600" height="320" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>' : "";
   const agencyMessage = encodeURIComponent("Hola, Matangazo. Vi la página de " + nombre + " y me interesa Presencia Web para mi negocio.");
   const hits = "https://hits.sh/" + (url ? contador.permanente : contador.prueba) + ".svg?label=%20&color=e30613&labelColor=e30613&style=flat-square";
   const { fuentes, variantesPendientes, ...orderMenu } = menu;
@@ -119,7 +123,7 @@ ${socialUrl}
         ${business.frase ? '<p class="hero-note">' + esc(business.frase) + '</p>' : ""}
         <a class="button hero-button" href="#menu">Ver menú y armar pedido</a>
       </div>
-      <div class="hero-photo">${image(portada.imagen, portada.alt, true)}${business.fotografiasIlustrativas ? '<span>Foto ilustrativa</span>' : ""}</div>
+      <div class="hero-photo">${heroPhoto}${business.fotografiasIlustrativas ? '<span>Foto ilustrativa</span>' : ""}</div>
   </section>
   <section class="shell intro" id="presentacion" aria-labelledby="intro-title">
     <h2 id="intro-title">Sobre ${esc(nombre)}</h2>
