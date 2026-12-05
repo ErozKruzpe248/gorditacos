@@ -374,6 +374,22 @@ function loadHits() {
   setTimeout(error, 9000);
 }
 
+const mapFrame = $(".contact-map[data-src]");
+if (mapFrame) {
+  const loadMap = () => { mapFrame.src = mapFrame.dataset.src; };
+  if ("IntersectionObserver" in window) {
+    const mapObserver = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        loadMap();
+        mapObserver.disconnect();
+      }
+    });
+    mapObserver.observe(mapFrame);
+  } else {
+    loadMap();
+  }
+}
+
 initMenu();
 updateCart();
 document.body.classList.add("enhanced");
