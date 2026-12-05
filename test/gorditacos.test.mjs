@@ -117,7 +117,7 @@ test("16 · Menú accesible en HTML base, contacto y contador de prueba", () => 
   assert.match(contact, /<strong>Fijo:<\/strong> <a href="tel:\+528180407509">81 8040 7509<\/a>/);
   assert.match(contact, /<strong>Celular:<\/strong> <a href="tel:\+528132653267">81 3265 3267<\/a>/);
   assert.match(page, /<figcaption><span>Google Maps<\/span><a[^>]+href="https:\/\/maps\.app\.goo\.gl\/E4nKBzDEToMEdTVE9"[^>]*>Cómo llegar<\/a>/);
-  const mapSource = page.match(/<iframe class="contact-map" title="Mapa de Gorditacos" src="([^\"]+)"/)[1];
+  const mapSource = page.match(/<iframe class="contact-map" title="Mapa de Gorditacos" data-src="([^\"]+)"/)[1];
   const map = new URL(mapSource.replaceAll("&amp;", "&"));
   assert.equal(map.origin + map.pathname, "https://www.google.com/maps/embed");
   assert.match(map.searchParams.get("pb"), /!2d-100\.3741525!3d25\.737801.*!1s0x866297a8d77f0def:0xcc33fabee77b954d/);

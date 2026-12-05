@@ -75,8 +75,9 @@ export function render(menu, business) {
   const mapSource = mapaEmbed || (direccion ? "https://www.google.com/maps?q=" + encodeURIComponent(direccion) + "&output=embed" : "");
   const map = mapSource ? '<figure class="contact-map-panel">' +
     '<figcaption><span>Google Maps</span>' + mapLink + '</figcaption>' +
-    '<iframe class="contact-map" title="Mapa de ' + esc(nombre) + '" src="' + esc(mapSource) +
-    '" width="600" height="320" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>' : "";
+    '<iframe class="contact-map" title="Mapa de ' + esc(nombre) + '" data-src="' + esc(mapSource) +
+    '" width="600" height="320" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>' +
+    '<noscript><p><a href="' + esc(mapa || mapSource) + '">Abrir el mapa</a></p></noscript></figure>' : "";
   const agencyMessage = encodeURIComponent("Hola, Matangazo. Vi la página de " + nombre + " y me interesa Presencia Web para mi negocio.");
   const hits = "https://hits.sh/" + (url ? contador.permanente : contador.prueba) + ".svg?label=%20&color=e30613&labelColor=e30613&style=flat-square";
   const { fuentes, variantesPendientes, ...orderMenu } = menu;
